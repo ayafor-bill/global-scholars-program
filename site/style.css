@@ -1,0 +1,107 @@
+*{box-sizing:border-box}
+:root{--ink:#153e36;--green:#0b604e;--line:#dbe3dc;--muted:#576b64}
+body{margin:0;background:#fafbf7;color:var(--ink);font:16px/1.5 "Segoe UI",Arial,sans-serif}
+.wrap{width:min(1180px,91%);margin:auto}
+header{background:white;border-bottom:1px solid var(--line)}
+.bar,.row,nav,.brand,.outline,.primary,.search,.school,.actions,.meta,.tag,.cardtop{display:flex;align-items:center;gap:10px}
+.bar,.row,.cardtop{justify-content:space-between}
+.bar{min-height:80px}
+a,button,select,input{color:inherit;font:inherit}
+a{color:var(--green);text-underline-offset:4px}
+button,select{background:none;border:0;cursor:pointer;padding:0}
+button,nav a{font-size:15px;font-weight:600}
+.brand,nav a{text-decoration:none;color:inherit}
+.brand,h1,h2,h3{font-family:Georgia,serif;letter-spacing:-.035em;margin:0;line-height:1.12}
+.brand{font-size:26px;font-weight:bold}
+nav{gap:32px;align-self:stretch}
+nav>*{height:100%;display:flex;align-items:center;gap:6px;color:var(--muted);border-bottom:3px solid transparent;padding-top:3px}
+nav .active{border-color:var(--green);color:var(--green)}
+#count{font-size:12px;background:#edf3ee;padding:1px 6px;border-radius:8px}
+.outline,.primary{border-radius:10px;padding:10px 17px;justify-content:center;border:1px solid #ccd9d1}
+.outline:hover,.filters button:hover,.save:hover{background:#eaf1ea}
+.primary{background:var(--green);color:white;border-color:transparent;padding:13px 21px;gap:17px}
+.primary:hover{background:#074538}
+.hero{background:#e5f0e8 url(landscape.svg) no-repeat right bottom;background-size:auto 100%;margin:32px 0 39px;border-radius:22px;padding:44px 4.2%;position:relative;isolation:isolate;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#e5f0e8 28%,transparent 61%)}
+.over,.tag{font-size:12px;font-weight:700;color:var(--green);letter-spacing:.13em;text-transform:uppercase}
+h1{font-size:clamp(42px,4.6vw,66px);font-weight:500;margin:12px 0}
+em{color:var(--green)}
+.hero p{max-width:465px;font-size:18px;margin:12px 0 25px;color:#385b50}
+h2{font-size:35px;font-weight:500}
+.search{border:1px solid #d1dcd4;background:white;border-radius:11px;width:345px;padding:11px 15px;color:var(--muted)}
+.search input{border:none;min-width:0;width:100%;font-size:15px}
+.filters{margin:21px 0;color:var(--muted);font-size:14px}
+#regions{display:flex;gap:9px}
+.filters button{padding:8px 17px;border:1px solid var(--line);background:white;border-radius:24px;font-weight:500;font-size:14px}
+.filters button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+.filters select{font-weight:600;color:var(--ink);padding:8px 0}
+#cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:21px}
+article,.assistant,dialog{border:1px solid var(--line);border-radius:17px;background:white;padding:25px;color:var(--ink);box-shadow:0 3px 8px #17392b04}
+article{display:flex;flex-direction:column;gap:14px}
+.school{font-weight:600;font-size:15px;line-height:1.4}
+.school small{display:block;font-size:13px;font-weight:400;color:var(--muted)}
+.building{padding:9px;border-radius:13px;color:#486590;background:#e9eef9;flex:none}
+.harvard{background:#f9eae5;color:#a3533c}
+.stanford{background:#e5f2eb;color:#36745d}
+.save{padding:9px;display:flex;border-radius:50%}
+.save[aria-pressed=true] svg{fill:var(--green)}
+.tag{letter-spacing:.04em;font-size:11px;background:#eef5ee;align-self:start;border-radius:6px;padding:4px 9px;margin-top:6px}
+h3{font-size:26px;font-weight:500;line-height:1.18;min-height:2.36em}
+.meta{font-size:14px;color:#405e54;gap:9px}
+.meta svg{flex:none;color:var(--green)}
+.detail{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:18px;color:var(--green);border-top:1px solid var(--line)}
+.detail:hover{text-decoration:underline}
+.note,footer,.assistant>p,dialog p,article p,.check{color:var(--muted);font-size:15px}
+article p{margin:0}
+.note,footer{text-align:center;font-size:14px;margin:26px 0 40px}
+#trackhead{margin:40px 0}
+#notice:not(:empty){padding:12px 0}
+.assistant{margin:36px auto;max-width:100%;overflow-wrap:anywhere}
+#agent-app{margin-top:20px;min-width:0}
+#agent-app .ns-settings{max-width:100%}
+#agent-app input,#agent-app select{max-width:100%;min-width:0}
+dialog{width:min(94%,560px);padding:32px;max-height:90dvh}
+dialog::backdrop{background:#0b2c2680}
+#close{position:absolute;right:15px;top:10px;font-size:27px;width:36px}
+dialog h2{font-size:30px;padding-right:20px;margin:12px 0}
+dialog h3{min-height:auto;margin:20px 0 10px;font-size:22px}
+dialog select,.check{display:block;padding:10px;border:1px solid var(--line);border-radius:8px;width:100%;margin:6px 0 14px}
+.check{display:flex;align-items:start;gap:8px;cursor:pointer}
+input[type=checkbox]{accent-color:var(--green);width:17px;height:17px;flex:none}
+.actions{flex-wrap:wrap;margin-top:18px}
+progress{width:100%;accent-color:var(--green)}
+.alert{color:#92481e}
+@media(max-width:1040px){
+ #cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hero{background-size:75% auto}
+ .hero:before{background:linear-gradient(90deg,#e5f0e8 30%,transparent 72%),linear-gradient(#e5f0e8 2%,transparent 37%)}
+ .hero p{max-width:50%}
+ nav{gap:14px}
+}
+@media(max-width:790px){
+ .bar{flex-wrap:wrap;padding-top:15px}
+ .brand{font-size:22px;gap:5px}
+ .brand svg{width:34px}
+ nav{order:3;width:100%;justify-content:space-around;height:48px}
+ nav>*,.outline{font-size:14px}
+ .outline{padding:9px 11px}
+ .hero{padding:30px 23px 25vw;background-size:83% auto;margin:19px 0 26px}
+ .hero:before{background:linear-gradient(#e5f0e8 42%,transparent 72%)}
+ .hero p{max-width:95%;font-size:16px;margin-bottom:15px}
+ .row{align-items:start;flex-direction:column}
+ .search{width:100%}
+ .filters{margin:14px 0 8px}
+ .filters button{padding:8px 13px}
+ h2{font-size:30px}
+ #cards{grid-template-columns:1fr}
+ h3{min-height:0}
+ article,dialog{padding:21px}
+ .assistant{padding:14px}
+}
+@media(max-width:480px){
+ .hero{background-size:auto 43%;padding-bottom:132px}
+ .hero:before{background:linear-gradient(#e5f0e8 57%,transparent 75%)}
+ h1{font-size:42px}
+ .bar .outline svg{display:none}
+ .filters button{font-size:13px;padding:8px 11px}
+}
