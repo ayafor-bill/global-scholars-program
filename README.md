@@ -14,6 +14,8 @@ Global Scholars helps high-achieving students and academic professionals on tigh
 
 No key is needed for this flow. [Ranking](site/catalog.js) adds four points for level, three for field and two for region. Unmet need adds two for tuition support or need-based awards; prioritizing waivers adds two for a documented, current waiver route. Known blockers rank below other options; closed rounds come last. Unknowns remain visible. Institutions decide eligibility. Only the applicant writes and submits applications.
 
+An explicit level outside the listed options blocks a match. The [TheDream.US eligibility rules](https://www.thedream.us/scholarships/national-scholarship/#eligibility-anchor) exclude federal aid–eligible status categories (including [US permanent residents](https://studentaid.gov/understand-aid/eligibility/requirements/non-us-citizens)), international students and temporary nonimmigrants. “Other status” and skipped answers leave eligibility unresolved.
+
 ## AI guide
 
 Use a restricted OpenRouter key on a trusted device. Select **AI model settings**, paste your own key and review the settings. Only `https://openrouter.ai/api/v1` and `openrouter/free` or model names ending in `:free` are supported. Free models vary in availability, rate limits and tool quality. Check the displayed provider and model before confirming. No key is included.
@@ -60,6 +62,7 @@ In a second terminal, with no `CONFORMANCE_*` credentials configured:
 ```sh
 node upstream/conformance/check_site.mjs http://127.0.0.1:8293/ --local-site --scripted-only
 node upstream/conformance/check_site.mjs https://ayafor-bill.github.io/global-scholars-program/ --scripted-only
+node --test catalog.test.js
 python test.py
 python agent_test.py
 python agent_test.py http://127.0.0.1:8293/ 390
