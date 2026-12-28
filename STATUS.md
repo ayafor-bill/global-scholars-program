@@ -2,7 +2,7 @@
 
 [Website](https://ayafor-bill.github.io/global-scholars-program/) · [Source](https://github.com/ayafor-bill/global-scholars-program) · [Test instructions](README.md) · [Submission draft](SUBMISSION.md)
 
-The official checker returned **Result: PASS** locally and on HTTPS. No checker key was supplied. Live inference, real school submissions and paid calls were outside these tests. Browser automation used synthetic values.
+The official checker returned **Result: PASS** locally and on HTTPS with synthetic data and no checker key. Separately, a user-provided screenshot of the deployed site confirmed a live free-model response for Europe after an earlier 90-second timeout. Reliability across requests remains unverified.
 
 **Differences:** BYOK is optional in the first workbook and in the spec when a default path works. This project requires BYOK for AI and supports a key-free manual journey. The build workbook requires default router metadata and two-origin tests even though public partner links are optional in the submission workbook. The release declares a free BYOK route and uses a separate local mock for composition tests. The spec permits a site model policy. The skill template suggests Otari and automatically runs reversible writes; the project restricts inference to free OpenRouter models and confirms every plan write. No deadline discrepancy was found. Devpost blocked full-page access; indexed official rules and schedule were used. Review the complete official text before entry.
 
@@ -26,7 +26,7 @@ The official checker returned **Result: PASS** locally and on HTTPS. No checker 
 | 14 | Mozilla Otari feedback | Not Started | Conditional. No Otari use for live inference; leave blank unless applicable. |
 | 15 | Submit before deadline | Not Started | Submit by January 11, 2027 at 8:00 AM PST. |
 
-## Build Checklist: 29/33 complete
+## Build Checklist: 31/33 complete
 
 | ID | Item | Status | Evidence or remaining work |
 |---|---|---|---|
@@ -42,7 +42,7 @@ The official checker returned **Result: PASS** locally and on HTTPS. No checker 
 | P2-04 | Deploy over HTTPS with CORS | Complete | HTTPS and wildcard CORS verified on Pages. |
 | P3-01 | Pre-flight validation | Complete | Malformed network, missing tool, duplicate agent and invalid front tests passed. |
 | P3-02 | Core agent loop | Complete | Streaming tool delegation exercised. Runtime history bounded to 24 messages. |
-| P3-03 | Default inference setup | In Progress | Free OpenRouter default configured. Live inference unverified. |
+| P3-03 | Default inference setup | Complete | Free OpenRouter route configured and tested with BYOK. A live browser response was confirmed separately from the checker. |
 | P3-04 | BYOK configuration UI | Complete | Only permitted router and free model identifiers allowed. Tested with a synthetic key. |
 | P3-05 | BYOK local storage | Complete | Origin storage and deletion tested. Loopback cookie mirroring disabled. |
 | P3-06 | BYOK key isolation | Complete | Checker P6 and browser canary tests passed. |
@@ -57,7 +57,7 @@ The official checker returned **Result: PASS** locally and on HTTPS. No checker 
 | P4-07 | Fail-closed error handling | Complete | Invalid network, denied origin, cycle and depth errors tested with visible browser messages. |
 | P4-08 | Sandbox optional code | Not Started | Optional. No coded bundles run. |
 | P5-01 | Publish & load 2-agent network | Complete | Two-agent local gate passed first. Public six-agent superset passed HTTPS checker. |
-| P5-02 | Verify browser inference | In Progress | Scripted default-route and BYOK tests passed. A real provider response remains unverified. |
+| P5-02 | Verify browser inference | Complete | Default-route browser automation passed. User screenshot confirms live BYOK: nvidia/nemotron-3.5-lightning:free returned the Oxford record. |
 | P5-03 | Test agent + capability calls | Complete | Checker navigator → coach → website_application_guide. All seven actions independently tested. |
 | P5-04 | Test cross-origin peer load | Complete | Local second-origin browser test: approval loads practice; denial prevents contact. |
 | P5-05 | Verify BYOK non-disclosure | Complete | No authorization header or cookies sent to mock peer; router override rejected. |

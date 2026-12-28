@@ -20,7 +20,7 @@ An action can run successfully while the student declines the proposed change. W
 
 ### Testing and next steps
 
-The official checker passed locally and on the public HTTPS site with scripted responses. Browser tests covered desktop and phone widths. Live model quality remains unverified. Next priorities are expanding the verified catalog with local advisers, refreshing deadline cycles and evaluating free models with fictional cases.
+The official checker passed locally and on the public HTTPS site with scripted responses. Browser tests covered desktop and phone widths. In a separate live test, a free model returned Oxford’s program and deadline for a Europe search. An earlier request timed out, so response times remain a concern. Next priorities are expanding the verified catalog with local advisers, refreshing deadline cycles and evaluating free models with fictional cases.
 
 * Website: https://ayafor-bill.github.io/global-scholars-program/
 * Source: https://github.com/ayafor-bill/global-scholars-program
