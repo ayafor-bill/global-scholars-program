@@ -20,24 +20,30 @@
   <section class="hero">
    <div class="over">Global Scholars Program</div>
    <h1>Find your next <em>chapter.</em></h1>
-   <p>Explore graduate programs and funding at home and abroad. Build an application plan that fits your goals.</p>
+   <p>For high-achieving students and academics on tight budgets. Find funding, fee waivers and deadlines in one place, at home or abroad.</p>
    <button class="primary" id="start">Personalize matches <i data-icon="arrow"></i></button>
   </section>
+  <p class="fact"><strong>Before you pay an application fee:</strong> <a href="https://satsuite.collegeboard.org/k12-educators/fee-waivers/college-application" target="_blank" rel="noreferrer">College Board</a> offers college application fee waivers to eligible students through SAT fee waiver benefits. Check each institution’s rules.</p>
   <div class="row heading"><h2 id="title">Opportunities</h2>
    <label class="search"><i data-icon="search"></i><input id="search" type="search" aria-label="Search programs" placeholder="Search programs or universities"></label>
   </div>
-  <div class="row filters"><div id="regions"><button aria-pressed="true">All regions</button><button aria-pressed="false">United States</button><button aria-pressed="false">Europe</button></div>
+   <div class="row filters"><div id="regions"><button aria-pressed="true">All regions</button><button aria-pressed="false">United States</button><button aria-pressed="false">Europe</button><button aria-pressed="false">Asia</button></div>
+    <label>Level <select id="levelFilter"><option>All levels</option></select></label>
    <label>Sort by <select id="sort"><option>Recommended</option><option>Deadline</option><option>University</option></select></label>
   </div>
  </div>
- <section id="trackhead" hidden><h1>My applications</h1><p>Saved on this device. You review and submit on the official site.</p></section>
+  <section id="trackhead" hidden><h1>My applications</h1><p>Saved on this device. You review and submit on the official site.</p>
+   <div class="actions"><button class="primary" id="compare">Compare gaps & next steps</button><button class="outline" id="calendar">Export deadlines (.ics)</button></div>
+  </section>
  <div id="notice" role="status"></div>
  <section id="cards" aria-label="Program results"></section>
  <p class="note">Check requirements and dates with each institution. Admission and funding are never guaranteed.</p>
  <section id="assistant" class="assistant">
   <h2>AI guide</h2>
-  <p>Optional · Use your own OpenRouter key. Try “Show Oxford checklist” or “Save Stanford”. Only a standardized request goes to the model. Keep personal details out of chat.</p>
-  <p>Only openrouter/free and :free models are enabled. Availability and usage limits vary. Keys are stored in this browser. Use a trusted device and a restricted key. Other projects on the same domain can read browser storage.</p>
+  <p><strong>No key needed</strong> to browse, compare or track. For a guided demo, save two programs and ask “Compare gaps across my shortlist”.</p>
+  <ol><li>Open <b>AI model settings</b> and paste your own OpenRouter key.</li><li>Keep the free default. Select <b>Save and start</b> and approve local storage.</li><li>Try “Find programs in Europe” and review the request. Keep personal details out of chat.</li></ol>
+  <p>Optional demo: ask for a “fictional partner reminder”. You’ll review a separate request before the practice desk is contacted.</p>
+  <details class="privacy"><summary>Key storage, privacy and free model limits</summary><p>Use a restricted key on a trusted device. Browser storage is unencrypted and shared across projects on this domain. Only openrouter/free and :free models are enabled. Free models may time out or rate-limit. Close other tabs after deleting settings. Revoke keys at OpenRouter if needed.</p></details>
   <button id="forget" class="outline">Delete all AI settings</button>
   <p role="alert" id="agent-error"></p>
   <div id="agent-app"></div>
@@ -45,4 +51,8 @@
  <footer>Global Scholars Program · Independent student planning tool</footer>
 </main>
 <dialog id="sheet" aria-labelledby="sheetTitle"><button id="close" aria-label="Close">×</button><div id="panel"></div></dialog>
+<template id="approvalTemplate"><dialog id="approval" aria-labelledby="approvalTitle" aria-describedby="approvalText">
+ <h2 id="approvalTitle"></h2><p id="approvalText"></p>
+ <div class="actions"><button class="outline" id="decline" autofocus>Cancel</button><button class="primary" id="allow">Allow once</button></div>
+</dialog></template>
 </body></html>

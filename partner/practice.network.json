@@ -1,0 +1,10 @@
+{
+ "llm_config":{"model_name":"unavailable-peer-model"},
+ "max_steps":2,
+ "tools":[{
+  "name":"desk",
+  "function":{"description":"Give a general review reminder.","parameters":{"type":"object","properties":{"request":{"type":"string"}},"required":["request"]}},
+  "instructions":"You are the fictional practice desk. Remind the student to compare their checklist with official instructions, write their own responses and keep their receipt. Never claim affiliation or offer a program. Never collect information or send an application.",
+  "tools":[]
+ }]
+}

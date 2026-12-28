@@ -1,3 +1,7 @@
+// Global Scholars modification: /* session view only */
+// Global Scholars modification: /* session view only */
+// Global Scholars modification:     setTurnInputState(false);
+// Global Scholars modification:  Free route enforced by the host. Never send a separate key-bearing model lookup.
 // Global Scholars modification:  Use free routing for detected OpenRouter keys
 // ui.js — the themeable chat + execution-trace inspector.
 // Changed by agentic-web. See README.md in this folder for what changed.
@@ -686,6 +690,7 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
       turnStatusController.clear();
       if (activeTurnStream === stream) activeTurnStream = null;
       setTurnInputState(false);
+      root.dispatchEvent(new Event("scholars-finished"));
       currentBot = null;
     }
     return true;
@@ -731,7 +736,7 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
   applyDev();
   devToggle.addEventListener("click", () => {
     devOn = !devOn;
-    try { store?.setItem("nsweb-dev", devOn ? "1" : "0"); } catch {}
+    try { /* session view only */ } catch {}
     applyDev();
   });
 
@@ -749,7 +754,7 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
     const setRail = (px, persist) => {
       const v = clampRail(px);
       app.style.setProperty("--ns-railw", v + "px");
-      if (persist) { try { store?.setItem(RAIL_KEY, String(v)); } catch {} }
+      if (persist) { try { /* session view only */ } catch {} }
       return v;
     };
     const curRail = () => parseInt(getComputedStyle(app).getPropertyValue("--ns-railw"), 10) || app.clientWidth * 0.34;
@@ -1361,7 +1366,8 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
       routerEl.value = router;
       refreshHint();
     }
-    const availableModels = await fetchAvailableModels(router, key);
+    // Free route enforced by the host. Never send a separate key-bearing model lookup.
+    const availableModels = null;
     if (!availableModels?.length || isPublishedModel(model, availableModels)) return true;
 
     const shown = availableModels.slice(0, 6);
