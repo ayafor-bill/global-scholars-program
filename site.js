@@ -76,8 +76,15 @@ window.fetch=async (url,options={})=>{
  }
  return request(url,options)
 }
+addEventListener('scholars-peer-error',e=>{
+ const reasons={cycle:'Repeated network detected.',depth:'Network depth limit reached.',policy:'Origin is not allowed.'}
+ $('agent-error').textContent='Partner request stopped. '+(reasons[e.detail]||'Could not verify the partner network.')
+})
 try{
- await boot('#agent-app',{originUrl,sandboxWorkerUrl:new URL('runtime/sandbox-worker.js',originUrl).href})
+ const {trace}=await boot('#agent-app',{originUrl,sandboxWorkerUrl:new URL('runtime/sandbox-worker.js',originUrl).href})
+ trace.addEventListener('event',({detail})=>{
+  if(detail.kind==='composition_limit')$('agent-error').textContent='Request stopped at the agent execution limit.'
+ })
  $('ns-model-label').textContent='Free model (default: openrouter/free)'
  const note=document.querySelector('.ns-action-status p')
  if(note)note.textContent='Reads run locally. Every plan change requires your confirmation.'
