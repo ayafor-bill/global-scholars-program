@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <meta name="referrer" content="no-referrer">
+ <title>Global Scholars Program · Opportunities</title>
+ <link rel="stylesheet" href="assistant.css">
+ <link rel="stylesheet" href="style.css">
+ <script type="module" src="site.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+ <a class="brand" href="./"><svg width="41" height="41" viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="13" r="8" fill="#efa83c"/><path fill="#125b4b" d="M2 13q10 0 18 10v14Q12 29 2 29zM40 13q-10 0-18 10v14q8-8 18-8z"/><path fill="none" stroke="#fff" stroke-width="1.6" d="M6 20q7 2 11 7m19-7q-7 2-11 7"/></svg>Global Scholars</a>
+ <nav><button id="discover" class="active">Discover</button><button id="tracking">My applications <span id="count">0</span></button><a href="#assistant">AI guide</a></nav>
+ <button class="outline" id="profile"><i data-icon="person"></i> My profile</button>
+</div></header>
+<main class="wrap">
+ <div id="browse">
+  <section class="hero">
+   <div class="over">Global Scholars Program</div>
+   <h1>Find your next <em>chapter.</em></h1>
+   <p>Explore graduate programs and funding at home and abroad. Build an application plan that fits your goals.</p>
+   <button class="primary" id="start">Personalize matches <i data-icon="arrow"></i></button>
+  </section>
+  <div class="row heading"><h2 id="title">Opportunities</h2>
+   <label class="search"><i data-icon="search"></i><input id="search" type="search" aria-label="Search programs" placeholder="Search programs or universities"></label>
+  </div>
+  <div class="row filters"><div id="regions"><button aria-pressed="true">All regions</button><button aria-pressed="false">United States</button><button aria-pressed="false">Europe</button></div>
+   <label>Sort by <select id="sort"><option>Recommended</option><option>Deadline</option><option>University</option></select></label>
+  </div>
+ </div>
+ <section id="trackhead" hidden><h1>My applications</h1><p>Saved on this device. You review and submit on the official site.</p></section>
+ <div id="notice" role="status"></div>
+ <section id="cards" aria-label="Program results"></section>
+ <p class="note">Check requirements and dates with each institution. Admission and funding are never guaranteed.</p>
+ <section id="assistant" class="assistant">
+  <h2>AI guide</h2>
+  <p>Optional · Use your own OpenRouter key. Try “Show Oxford checklist” or “Save Stanford”. Only a standardized request goes to the model. Keep personal details out of chat.</p>
+  <p>Only openrouter/free and :free models are enabled. Availability and usage limits vary. Keys are stored in this browser. Use a trusted device and a restricted key. Other projects on the same domain can read browser storage.</p>
+  <button id="forget" class="outline">Delete all AI settings</button>
+  <div id="agent-app"></div>
+ </section>
+ <footer>Global Scholars Program · Independent student planning tool</footer>
+</main>
+<dialog id="sheet" aria-labelledby="sheetTitle"><button id="close" aria-label="Close">×</button><div id="panel"></div></dialog>
+</body></html>
