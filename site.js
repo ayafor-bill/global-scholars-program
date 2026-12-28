@@ -79,6 +79,8 @@ window.fetch=async (url,options={})=>{
 try{
  await boot('#agent-app',{originUrl,sandboxWorkerUrl:new URL('runtime/sandbox-worker.js',originUrl).href})
  $('ns-model-label').textContent='Free model (default: openrouter/free)'
+ const note=document.querySelector('.ns-action-status p')
+ if(note)note.textContent='Reads run locally. Every plan change requires your confirmation.'
  document.querySelectorAll('.ns-key-help,.ns-start-actions > :not(#ns-apply),.ns-start-actions ~ .ns-hint:not(#ns-profile-hint)').forEach(el=>el.style.display='none')
 }catch{
  $('agent-app').textContent='AI guide unavailable. You can still browse and track programs here.'
