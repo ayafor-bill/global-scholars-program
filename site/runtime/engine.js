@@ -1,3 +1,4 @@
+// Global Scholars modification:      Report rejected partner requests without exposing arguments or addresses
 // Global Scholars modification:  Reject ambiguous front agents and undeclared internal references
 // Changed by agentic-web. See README.md in this folder for what changed.
 // engine.js — top-level orchestration: load a published network from an origin,
@@ -499,7 +500,19 @@ export class Engine {
   // runner.js's cycle check (RemoteRegistry.peerOf).
   async resolveRemote(ref, chain, parentSpan, sourceManifest, sourceBase = this.top.base) {
     const { folder: origin, name: lastSeg } = RemoteRegistry.peerOf(ref, sourceBase);
-    this._assertAllowedPeer(origin, sourceManifest); // per-hop publish-time policy gate
+    // Report rejected partner requests without exposing arguments or addresses
+    try {
+      return await this.resolveApprovedPeer(ref, chain, parentSpan, sourceManifest, origin, lastSeg);
+    } catch (error) {
+      const reason = error.code === "COMPOSITION_CYCLE" ? "cycle" :
+        /depth limit/.test(error.message) ? "depth" : /Policy:/.test(error.message) ? "policy" : "unavailable";
+      if (typeof window !== "undefined") window.dispatchEvent(new CustomEvent("scholars-peer-error",{detail:reason}));
+      throw error;
+    }
+  }
+
+  async resolveApprovedPeer(ref, chain, parentSpan, sourceManifest, origin, lastSeg) {
+    this._assertAllowedPeer(origin, sourceManifest);
     this.registry.checkCycle(chain, origin, lastSeg);
 
     const cached = this.registry.get(origin, lastSeg);

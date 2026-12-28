@@ -63,7 +63,8 @@ with tempfile.TemporaryDirectory() as tmp:
       page.get_by_text('AI guide unavailable.',exact=False).wait_for()
       assert not models
      case='valid'
-     page.goto(caller+'/agent-manifest.json')
+     page.goto(caller+'/')
+     page.wait_for_selector('#ns-input')
      outcomes=page.evaluate("""async ()=>{
        const {Engine,ActionRegistry}=await import('/runtime/index.js')
        const engine=new Engine({originUrl:location.origin})
@@ -72,7 +73,7 @@ with tempfile.TemporaryDirectory() as tmp:
        const errors=[]
        for(const [url,chain] of [['https://denied.invalid/practice',[]],[ref,['http://localhost:8295::practice']],[ref,Array(40).fill('previous')]]){
          try{await engine.resolveRemote(url,chain,null,engine.top.manifest)}
-         catch(e){errors.push(e.message)}
+         catch(e){errors.push([e.message,document.querySelector('#agent-error').innerText])}
        }
        const registry=new ActionRegistry()
        let attempts=0
@@ -81,7 +82,9 @@ with tempfile.TemporaryDirectory() as tmp:
        return [errors,receipts[0].status,attempts]
      }""")
      errors,status,attempts=outcomes
-     assert len(errors)==3 and 'Policy' in errors[0] and 'cycle' in errors[1] and 'depth limit' in errors[2],errors
+     assert len(errors)==3 and 'Policy' in errors[0][0] and 'cycle' in errors[1][0] and 'depth limit' in errors[2][0],errors
+     assert 'not allowed' in errors[0][1] and 'Repeated network' in errors[1][1] and 'depth limit' in errors[2][1]
+     assert page.is_visible('#agent-error')
      assert not incoming and status=='unknown' and attempts==1
      print('Invalid network, policy denial, cycle, budget and timeout PASS')
      continue

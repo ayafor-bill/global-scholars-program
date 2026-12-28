@@ -24,6 +24,19 @@ adapt('engine.js','const network = new AgentNetwork(config, entry.name || entry.
     if (isTop) for (const agent of config.tools) for (const tool of agent.tools || []) {
       if (typeof tool !== 'string' || (!names.has(tool) && !/^https?:\\/\\//.test(tool))) throw Error('Unsupported or missing tool.');
     }""")
+adapt('engine.js','    this._assertAllowedPeer(origin, sourceManifest); // per-hop publish-time policy gate','''    // Report rejected partner requests without exposing arguments or addresses
+    try {
+      return await this.resolveApprovedPeer(ref, chain, parentSpan, sourceManifest, origin, lastSeg);
+    } catch (error) {
+      const reason = error.code === "COMPOSITION_CYCLE" ? "cycle" :
+        /depth limit/.test(error.message) ? "depth" : /Policy:/.test(error.message) ? "policy" : "unavailable";
+      if (typeof window !== "undefined") window.dispatchEvent(new CustomEvent("scholars-peer-error",{detail:reason}));
+      throw error;
+    }
+  }
+
+  async resolveApprovedPeer(ref, chain, parentSpan, sourceManifest, origin, lastSeg) {
+    this._assertAllowedPeer(origin, sourceManifest);''')
 for dest in ['LICENSE','site/LICENSE']:
  shutil.copyfile('upstream/LICENSE',dest)
 shutil.copyfile(skill/'templates/assistant.css',site/'assistant.css')
