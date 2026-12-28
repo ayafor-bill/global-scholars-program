@@ -1,7 +1,9 @@
 const us='United States', europe='Europe', ug='Undergraduate', master='Master’s'
 export const regions=[us,europe,'Asia']
 export const levels=[ug,'Transfer',master,'Research']
-export const citizenship=['US citizen','US permanent resident','Other status']
+const citizen='US citizen', resident='US permanent resident'
+const otherAid='Other federal aid–eligible status', temporary='Temporary nonimmigrant', international='International student'
+export const citizenship=[citizen,resident,otherAid,temporary,international,'Other status']
 export const programs = [
   {
     id:'oxford', school:'University of Oxford', region:'Europe', place:'Oxford, UK',
@@ -42,7 +44,7 @@ export const programs = [
   {
     id:'hollings',school:'NOAA',region:us,place:us,field:'Environment',kind:'Undergraduate',levels:[ug],
     title:'Ernest F. Hollings Undergraduate Scholarship',funding:'Undergraduate scholarship',
-    deadline:'2027-01-31T23:59:00-05:00',zone:'EST',statusAllowed:citizenship.slice(0,1),
+    deadline:'2027-01-31T23:59:00-05:00',zone:'EST',statusAllowed:[citizen],
     url:'https://www.noaa.gov/office-education/hollings-scholarship/prospective',
     rule:'US citizens only. Check enrollment year, full-time status, eligible majors and the 3.0 GPA minimum.',
     details:'Check the enrollment rules before preparing your application.',
@@ -51,7 +53,7 @@ export const programs = [
   {
     id:'nist',school:'NIST',region:us,place:us,field:'Science',kind:'Research',levels:[ug,'Research'],
     title:'Summer Undergraduate Research Fellowship',funding:'Research fellowship',
-    deadline:'2027-01-26T23:59:00-05:00',zone:'EST',statusAllowed:citizenship.slice(0,2),
+    deadline:'2027-01-26T23:59:00-05:00',zone:'EST',statusAllowed:[citizen,resident],
     url:'https://www.nist.gov/surf',requirements:'https://www.nist.gov/surf/surf-faqs',
     prerequisite:{key:'college',label:'Enrolled as an undergraduate at a US college or university?',note:'US undergraduate enrollment required.'},
     rule:'US citizens or permanent residents enrolled as undergraduates at US colleges or universities.',
@@ -82,10 +84,11 @@ export const programs = [
   {
     id:'dream',school:'TheDream.US',region:us,place:us,field:'Multiple fields',kind:'Undergraduate',levels:[ug],
     title:'National Scholarship',funding:'Need-based scholarship',needRequired:true,
+    statusExcluded:[citizen,resident,otherAid,temporary,international],
     deadline:'2027-02-28T23:59:00-08:00',zone:'PST',
     url:'https://www.thedream.us/scholarships/national-scholarship/faqs/',requirements:'https://www.thedream.us/scholarships/national-scholarship/',
-    rule:'For first-generation Dreamer students with significant unmet need. Check arrival, status, state tuition and enrollment rules.',
-    details:'Check partner college options in your home state or online. Review all eligibility conditions privately on the official page.',
+    rule:'For first-generation immigrant Dreamers with significant unmet need. Federal aid–eligible citizenship or immigration categories, international students and temporary nonimmigrants are excluded.',
+    details:'Applicants must have entered the US before age 16 and before November 1, 2021, and lived there continuously since arrival. Check the official status, academic, tuition and partner college requirements.',
     steps:['Read the 2027–28 eligibility criteria','Identify an eligible partner college','Review its tuition rules and application','Check financial documentation against the scholarship guide']
   },
   {
@@ -131,6 +134,7 @@ export function match(p,profile) {
   for(const [key,values,weight] of [['field',[p.field],3],['region',[p.region],2],['level',p.levels,4]]){
     if(!profile[key]||['Any','Anywhere'].includes(profile[key]))continue
     if(values.includes(profile[key])){points+=weight;reasons.push(`Matches ${key}: ${values.find(v=>v===profile[key])}.`)}
+    else if(key==='level')blocks.push(`Study level mismatch: listed for ${values.join(' / ')}.`)
     else reasons.push(`Different ${key}: ${values.join(' / ')}.`)
   }
   if(p.prerequisite){
@@ -139,14 +143,17 @@ export function match(p,profile) {
     else if(answer!=='Yes')gaps.push('Prerequisite unknown: '+p.prerequisite.note)
     else reasons.push('You marked the prerequisite met.')
   }
-  if(p.statusAllowed){
+  if(p.statusExcluded){
+    if(p.statusExcluded.includes(profile.status))blocks.push('Reported status is excluded by this scholarship.')
+    else gaps.push('Status eligibility unknown. Check the Dreamer and federal aid rules.')
+  }else if(p.statusAllowed){
     if(!citizenship.includes(profile.status))gaps.push('Citizenship or residency unknown.')
     else if(!p.statusAllowed.includes(profile.status))blocks.push('Reported status does not meet this citizenship or residency rule.')
     else reasons.push('Reported status matches the US status rule.')
   }else if(profile.status&&profile.status!=='Skip')gaps.push('Citizenship and residency fit unknown.')
   if(p.needRequired&&profile.need==='No')blocks.push('Unmet financial need is required.')
   if(p.needRequired&&!['Yes','No'].includes(profile.need))gaps.push('Financial need unknown.')
-  if(profile.need==='Yes'){
+  if(profile.need==='Yes'&&!blocks.length){
     if(p.tuition||p.needRequired){points+=2;reasons.push(p.tuition?'Tuition coverage may help.':'Targets unmet need; qualification unknown.')}
     else gaps.push('How much of your costs this covers is unknown.')
   }
