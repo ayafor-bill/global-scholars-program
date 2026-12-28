@@ -106,3 +106,28 @@ progress{width:100%;accent-color:var(--green)}
  .bar .outline svg{display:none}
  .filters button{font-size:13px;padding:8px 11px}
 }
+[hidden]{display:none!important}
+.fact{color:var(--muted);font-size:15px;margin:-15px 0 30px;max-width:94ch}
+.choices{margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.choices label{min-width:0}
+#regions,.filters{flex-wrap:wrap}
+.privacy, #requirements{margin:16px 0;padding:12px 16px;background:#edf5ef;border-radius:10px}
+summary{cursor:pointer;font-weight:600}
+#requirements label{display:block;margin-top:12px}
+#approvalText{white-space:pre-wrap;overflow-wrap:anywhere}
+#approval{border-top:5px solid var(--green)}
+button:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #bf7917;outline-offset:3px}
+#panel section{border-top:1px solid var(--line);padding-bottom:16px}
+#panel ol{padding-left:22px}
+#panel li{margin-bottom:7px}
+.assistant>ol{padding-left:24px}
+#agent-app .local-result{background:#edf6ed;color:var(--ink);flex-shrink:0;line-height:1.45}
+#agent-app .local-result p{margin:8px 0 0}
+#agent-app .local-result button{color:var(--green);text-decoration:underline}
+@media(max-width:790px){
+ .fact{margin:0 0 20px;font-size:14px}
+ .choices{grid-template-columns:1fr}
+ #regions{gap:5px}
+ .filters button{padding:8px 10px}
+ .filters{gap:0}
+}

@@ -1,0 +1,8 @@
+{
+ "brand":"Mock university",
+ "networks":[{"name":"practice","front_man":"desk","hocon":"./practice.network.json","description":"Fictional practice desk for checking a plan."}],
+ "llm_router":{"base_url":"https://unused.invalid/v1","mock":false},
+ "deployment":{"mode":"static"},
+ "allowed_peers":[],
+ "peer_policy":{"mode":"closed"}
+}

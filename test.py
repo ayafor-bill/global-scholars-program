@@ -9,9 +9,8 @@ with sync_playwright() as pw:
   page=browser.new_page(viewport={'width':width,'height':880})
   page.set_default_timeout(5000)
   errors=[]
-  accept=True
   page.on('pageerror',lambda e:errors.append(str(e)))
-  page.on('dialog',lambda d:d.accept() if accept else d.dismiss())
+  page.on('dialog',lambda d:(errors.append('Unexpected browser dialog'),d.dismiss()))
   page.route('https://**/*',lambda r:r.continue_() if r.request.url.startswith(url) else r.abort())
   page.goto(url)
   page.wait_for_selector('#ns-key',state='attached')
@@ -23,23 +22,26 @@ with sync_playwright() as pw:
   check('discover')
   page.click('#start')
   page.click('#demo')
-  accept=False
   page.click('#apply')
+  assert page.locator('#decline').evaluate('(button)=>button===document.activeElement')
+  page.keyboard.press('Escape')
   assert page.is_visible('dialog')
-  accept=True
   page.click('#apply')
-  assert 'Equity Fellowship' in page.locator('article').first.inner_text()
+  page.click('#allow')
+  assert 'Hollings' in page.locator('article').first.inner_text()
   page.locator('.detail').first.click()
   check('guide')
-  accept=False
   page.click('#save')
+  page.click('#decline')
   assert page.inner_text('#count')=='0'
-  accept=True
   page.click('#save')
+  page.click('#allow')
   page.click('.detail')
   page.locator('.check input').first.check()
+  page.click('#allow')
   page.select_option('#stage',label='Preparing')
   page.click('#update')
+  page.click('#allow')
   page.reload()
   page.click('#tracking')
   assert '1 of 4' in page.inner_text('#cards') and 'PREPARING' in page.inner_text('#cards').upper()
@@ -49,9 +51,45 @@ with sync_playwright() as pw:
   assert page.locator('article').count()==1
   page.fill('#search','nothingfound')
   page.click('#cards button')
-  assert page.locator('article').count()==3
+  assert page.locator('article').count()==11
+  assert 'Closed' in page.inner_text('[data-program=cooke]')
+  assert not page.is_visible('[data-program=cooke] .save')
+  page.select_option('#levelFilter',label='Undergraduate')
+  assert page.locator('article').count()>=4
+  page.select_option('#levelFilter',index=0)
+  page.click('[data-program=nist] .save')
+  page.click('#allow')
+  page.click('#tracking')
+  page.click('#compare')
+  assert page.locator('#panel section').count()==2
+  assert page.locator('#panel section h3').first.inner_text()=='NIST'
+  check('compare')
+  page.click('#close')
+  page.click('#calendar')
+  with page.expect_download() as dl:page.click('#allow')
+  raw=dl.value.path().read_bytes()
+  assert b'DTSTART:20270127T045900Z' in raw and b'DTSTART:20270201T045900Z' in raw
+  assert raw.count(b'BEGIN:VEVENT')==2 and max(map(len,raw.split(b'\r\n')))<=75
+  page.click('#profile')
+  page.select_option('#level',label='Undergraduate')
+  page.select_option('#status',label='US permanent resident')
+  page.select_option('#need',label='Yes')
+  page.select_option('#waiver',label='Yes')
+  page.click('#requirements summary')
+  page.select_option('#hks',label='No')
+  page.select_option('#college',label='Yes')
+  page.click('#apply')
+  page.click('#allow')
+  for id,reason in [('hollings','does not meet'),('nist','matches the US'),('harvard','Prerequisite unmet'),('si','Prerequisite unknown'),('oist','No application fee waiver'),('oxford','Waiver route available')]:
+   assert reason in page.inner_text(f'[data-program={id}]'),id
+  page.click('#profile')
+  page.click('#clearProfile')
+  page.click('#allow')
+  assert page.evaluate("Object.keys(JSON.parse(localStorage['scholars.v1']).profile).length")==0
+  assert page.inner_text('#count')=='2'
   page.click('#profile')
   page.click('#reset')
+  page.click('#allow')
   assert page.inner_text('#count')=='0'
   page.wait_for_selector('#ns-key',state='attached')
   page.evaluate('document.querySelector(".ns-settings").open=true')
@@ -59,11 +97,13 @@ with sync_playwright() as pw:
   page.fill('#ns-key',key)
   page.evaluate('document.querySelectorAll(".ns-settings details").forEach(d=>d.open=true)')
   page.fill('#ns-model','openrouter/free')
-  with page.expect_navigation():page.click('#ns-apply')
+  page.click('#ns-apply')
+  with page.expect_navigation():page.click('#allow')
   page.wait_for_selector('#ns-send')
   assert page.evaluate('k=>JSON.stringify(localStorage).includes(k)',key)
   assert not page.context.cookies()
-  with page.expect_navigation():page.click('#forget')
+  page.click('#forget')
+  with page.expect_navigation():page.click('#allow')
   assert not page.evaluate('k=>(JSON.stringify(localStorage)+JSON.stringify(sessionStorage)).includes(k)',key)
   assert not errors,errors
   print(width,'PASS')

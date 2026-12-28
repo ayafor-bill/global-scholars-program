@@ -5,12 +5,13 @@
       "name": "scholars",
       "front_man": "navigator",
       "hocon": "./scholars.network.json",
-      "description": "Explore study funding and plan your own application.",
+      "description": "Explore funding and compare gaps across your saved applications.",
       "tags": [
         "agentified-website"
       ],
       "sample_queries": [
         "Find programs in Europe",
+        "Compare gaps across my shortlist",
         "Submit my application for me"
       ]
     }
@@ -20,11 +21,13 @@
     "mock": false,
     "byok_router": "https://openrouter.ai/api/v1"
   },
-  "allowed_peers": [],
+  "allowed_peers": [
+    "https://ayafor-bill.github.io"
+  ],
   "peer_policy": {
     "mode": "closed",
     "deny_origins": [],
-    "note": "Local agents and page-local actions only."
+    "note": "One fictional practice desk, with approval on each invocation."
   },
   "agent_mcp": {
     "protocol": "nsdeploy-agent-mcp/v1",
@@ -71,6 +74,7 @@
       "profile_intake",
       "explain_matches",
       "application_guide",
+      "compare_shortlist",
       "show_tracker",
       "save_to_shortlist",
       "update_application_status"

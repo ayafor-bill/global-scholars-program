@@ -16,7 +16,12 @@ with tempfile.TemporaryDirectory() as tmp:
   fn(data)
   path.write_text(json.dumps(data),encoding='utf8')
  edit('agent-manifest.json',lambda d:d.update(allowed_peers=[peer]))
- edit('scholars.network.json',lambda d:d['tools'][0]['tools'].append(peer+'/practice'))
+ def localize(d):
+  old=next(iter(d['link_labels']))
+  d['link_labels'][peer+'/practice']=d['link_labels'].pop(old)
+  tools=d['tools'][0]['tools']
+  tools[tools.index(old)]=peer+'/practice'
+ edit('scholars.network.json',localize)
  processes=[subprocess.Popen([node,server,path,'--port',port],stdout=subprocess.DEVNULL) for path,port in [(root,'8294'),('partner','8295')]]
  try:
   with sync_playwright() as pw:

@@ -1,3 +1,5 @@
+// Global Scholars modification: kind: "network", destination: entry.url, peerLabel: entry.label
+// Global Scholars modification:  Require one approval even when the fictional partner shares our host.
 // runner.js — the AgentRunner intrinsic.
 // Changed by agentic-web. See README.md in this folder for what changed.
 //
@@ -655,7 +657,8 @@ export async function dispatchToolCall(ctx, entry, args, parentSpan, chain) {
       });
       return `Skipped ${entry.label || host}: ${budgetReason}. Continue with available results and do not retry it.`;
     }
-    if (requiresThirdPartyApproval(entry.url, ctx.baseOrigin)) {
+    // Require one approval even when the fictional partner shares our host.
+    if (entry.kind === "remote") {
       // The third-party peer has not been fetched yet, so consent genuinely
       // precedes contact. A network published by this same site stays local.
       const est = {
@@ -665,7 +668,7 @@ export async function dispatchToolCall(ctx, entry, args, parentSpan, chain) {
       let decision;
       try {
         decision = await ctx.requestConsent?.({
-          kind: "network", peerLabel: entry.label || host, peerOrigin: host, requestText, est,
+          kind: "network", destination: entry.url, peerLabel: entry.label || host, peerOrigin: host, requestText, est,
         });
       } catch (err) {
         releaseRemoteBudget(ctx.composition, budgetKey);
