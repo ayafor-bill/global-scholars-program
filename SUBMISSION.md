@@ -20,11 +20,10 @@ An action can run successfully while the student declines the proposed change. W
 
 ### Testing and next steps
 
-The official checker passed locally with scripted responses. Browser tests covered three screen widths, all eight actions, calendar dates, private profile deletion and partner consent. Free model performance can vary. Next steps include reviewing deadline changes with advisers and testing more fictional student journeys.
-
-**Before submitting:** publish the approved branch, verify HTTPS and partner loading, then update these results. The public links below currently point to the earlier release.
+The official checker passed locally and on the public HTTPS site with scripted responses. Browser tests covered three screen widths, all eight actions, calendar dates, private profile deletion and partner consent. The fictional desk runs as a separate network on the same public host. We also tested separate origins locally. Live inference on this version remains unverified. Next steps include reviewing deadline changes with advisers and testing more fictional student journeys.
 
 * Website: https://ayafor-bill.github.io/global-scholars-program/
+* Fictional practice desk: https://ayafor-bill.github.io/global-scholars-program/partner/
 * Source: https://github.com/ayafor-bill/global-scholars-program
 * Screenshots: `evidence/discover-1366.png`, `evidence/guide-390.png`, `evidence/compare-390.png`, `evidence/tracker-390.png`
 * Public YouTube URL: add after recording.
