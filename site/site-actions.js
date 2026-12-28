@@ -4,8 +4,10 @@ export const statuses=['Shortlisted','Preparing','Ready for review','Submitted b
 const key='scholars.v1'
 const initial={profile:{field:'Any',region:'Anywhere',hks:'Unsure'},plans:{}}
 export function state(){
-  const saved=JSON.parse(localStorage.getItem(key)||'null')
-  return saved||structuredClone(initial)
+  try{
+    const saved=JSON.parse(localStorage.getItem(key)||'null')
+    return saved||structuredClone(initial)
+  }catch{return structuredClone(initial)}
 }
 const reject=reason=>({ok:false,reason})
 export function change(label,apply){

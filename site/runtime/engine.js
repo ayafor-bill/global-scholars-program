@@ -1,3 +1,4 @@
+// Global Scholars modification:  Reject ambiguous front agents and undeclared internal references
 // Changed by agentic-web. See README.md in this folder for what changed.
 // engine.js — top-level orchestration: load a published network from an origin,
 // compile it (HOCON -> filter chain -> validate -> AgentNetwork), and run it. Owns
@@ -252,7 +253,14 @@ export class Engine {
     const config = parseHocon(text);
     const publishedLinks = await this._loadPublishedLinks(base, entry.name || entry.hocon);
     config.links = { ...(config.links || {}), ...publishedLinks };
+    // Reject ambiguous front agents and undeclared internal references
+    const names = new Set(config.tools.map(item => item.name));
+    if (names.size !== config.tools.length || !names.has(entry.front_man)) throw Error('Invalid agent names or entry point.');
     const network = new AgentNetwork(config, entry.name || entry.hocon);
+    if (network.findFrontMan() !== entry.front_man) throw Error('Unexpected front agent.');
+    if (isTop) for (const agent of config.tools) for (const tool of agent.tools || []) {
+      if (typeof tool !== 'string' || (!names.has(tool) && !/^https?:\/\//.test(tool))) throw Error('Unsupported or missing tool.');
+    }
     // Validation gate: a network with structural errors must never run. (Warnings
     // are non-fatal and surfaced in the trace/UI.) This applies to the top network
     // AND to every fetched-and-run peer network compiled below.

@@ -64,6 +64,7 @@ dialog{width:min(94%,560px);padding:32px;max-height:90dvh}
 dialog::backdrop{background:#0b2c2680}
 #close{position:absolute;right:15px;top:10px;font-size:27px;width:36px}
 dialog h2{font-size:30px;padding-right:20px;margin:12px 0}
+#sheet #sheetTitle{font:500 29px/1.15 Georgia,serif;margin:12px 0}
 dialog h3{min-height:auto;margin:20px 0 10px;font-size:22px}
 dialog select,.check{display:block;padding:10px;border:1px solid var(--line);border-radius:8px;width:100%;margin:6px 0 14px}
 .check{display:flex;align-items:start;gap:8px;cursor:pointer}

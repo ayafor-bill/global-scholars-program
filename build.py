@@ -15,6 +15,15 @@ byok=site/'runtime/byok.js'
 byok.write_text(byok.read_text(encoding='utf8').replace('nsweb-byok-', 'scholars-byok-'),encoding='utf8')
 adapt('ui.js','modelEl.value = provider.model;',"""// Use free routing for detected OpenRouter keys
     modelEl.value = provider.router === "https://openrouter.ai/api/v1" ? "openrouter/free" : provider.model;""")
+adapt('remote.js','{ credentials: "omit" }','{ credentials: "omit", redirect: "error" }')
+adapt('engine.js','const network = new AgentNetwork(config, entry.name || entry.hocon);',"""// Reject ambiguous front agents and undeclared internal references
+    const names = new Set(config.tools.map(item => item.name));
+    if (names.size !== config.tools.length || !names.has(entry.front_man)) throw Error('Invalid agent names or entry point.');
+    const network = new AgentNetwork(config, entry.name || entry.hocon);
+    if (network.findFrontMan() !== entry.front_man) throw Error('Unexpected front agent.');
+    if (isTop) for (const agent of config.tools) for (const tool of agent.tools || []) {
+      if (typeof tool !== 'string' || (!names.has(tool) && !/^https?:\\/\\//.test(tool))) throw Error('Unsupported or missing tool.');
+    }""")
 for dest in ['LICENSE','site/LICENSE']:
  shutil.copyfile('upstream/LICENSE',dest)
 shutil.copyfile(skill/'templates/assistant.css',site/'assistant.css')
